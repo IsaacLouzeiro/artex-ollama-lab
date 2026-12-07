@@ -17,7 +17,6 @@ ARTEX is an agent, not a scanner. A *planner* breaks your goal into intents, *wo
 | Software | Docker + Compose v2, Ollama, PostgreSQL (comes up inside Compose) |
 | LLM | Local Ollama, or Anthropic / DeepSeek (OpenAI-compatible) |
 
-> If you already built the PentAGI lab, Ollama and the `pentagi-qwen14` model are ready. Skip to Step 3.
 
 ## Step 1: Prerequisites
 
