@@ -66,12 +66,12 @@ sudo ss -tlnp | grep 11434
 
 ```bash
 ollama pull qwen3:14b
-cat > ~/Modelfile.pentagi << 'EOF'
+cat > ~/Modelfile.artex << 'EOF'
 FROM qwen3:14b
 PARAMETER num_ctx 16384
 PARAMETER temperature 0.2
 EOF
-ollama create pentagi-qwen14 -f ~/Modelfile.pentagi
+ollama create artex-qwen14 -f ~/Modelfile.artex
 ```
 
 O `qwen3:14b` cabe nos 12 GB e tem modo de raciocínio embutido, que ajuda no planejamento. Pra mais velocidade e folga de contexto, o `qwen3:8b` faz quase a mesma coisa.
@@ -80,7 +80,7 @@ O `qwen3:14b` cabe nos 12 GB e tem modo de raciocínio embutido, que ajuda no pl
 
 ```bash
 curl -s http://localhost:11434/api/chat -d '{
-  "model": "pentagi-qwen14",
+  "model": "artex-qwen14",
   "messages": [{"role":"user","content":"Qual o clima em Paris? Use a ferramenta get_weather."}],
   "tools": [{"type":"function","function":{"name":"get_weather","description":"Get weather","parameters":{"type":"object","properties":{"city":{"type":"string"}},"required":["city"]}}}],
   "stream": false
@@ -112,7 +112,7 @@ done
 
 ```env
 ARTEX_LLM_PROVIDER=ollama
-ARTEX_LLM_MODEL=pentagi-qwen14
+ARTEX_LLM_MODEL=artex-qwen14
 ARTEX_LLM_BASE_URL=http://host.docker.internal:11434
 ARTEX_LLM_PRIVATE_ENDPOINTS=host.docker.internal:11434
 ```
@@ -213,7 +213,7 @@ O `.env` define o padrão, mas o ARTEX quer o perfil cadastrado na UI. Em **Syst
 |---|---|
 | Name | `ollama-local` |
 | Format | **Ollama (local, no key needed)** |
-| Model | `pentagi-qwen14` |
+| Model | `artex-qwen14` |
 | Base URL | `http://host.docker.internal:11434` (sem `/v1`) |
 | API Key | vazio |
 

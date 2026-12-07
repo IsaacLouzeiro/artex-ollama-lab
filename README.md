@@ -68,12 +68,12 @@ sudo ss -tlnp | grep 11434
 
 ```bash
 ollama pull qwen3:14b
-cat > ~/Modelfile.pentagi << 'EOF'
+cat > ~/Modelfile.artex << 'EOF'
 FROM qwen3:14b
 PARAMETER num_ctx 16384
 PARAMETER temperature 0.2
 EOF
-ollama create pentagi-qwen14 -f ~/Modelfile.pentagi
+ollama create artex-qwen14 -f ~/Modelfile.artex
 ```
 
 `qwen3:14b` fits in 12 GB and has a built-in reasoning mode that helps planning. For more speed and context headroom, `qwen3:8b` does almost the same.
@@ -82,7 +82,7 @@ ollama create pentagi-qwen14 -f ~/Modelfile.pentagi
 
 ```bash
 curl -s http://localhost:11434/api/chat -d '{
-  "model": "pentagi-qwen14",
+  "model": "artex-qwen14",
   "messages": [{"role":"user","content":"What is the weather in Paris? Use the get_weather tool."}],
   "tools": [{"type":"function","function":{"name":"get_weather","description":"Get weather","parameters":{"type":"object","properties":{"city":{"type":"string"}},"required":["city"]}}}],
   "stream": false
@@ -114,7 +114,7 @@ done
 
 ```env
 ARTEX_LLM_PROVIDER=ollama
-ARTEX_LLM_MODEL=pentagi-qwen14
+ARTEX_LLM_MODEL=artex-qwen14
 ARTEX_LLM_BASE_URL=http://host.docker.internal:11434
 ARTEX_LLM_PRIVATE_ENDPOINTS=host.docker.internal:11434
 ```
@@ -215,7 +215,7 @@ It should show `Kali GNU/Linux` and all `OK`. Wordlists live in `/usr/share/secl
 |---|---|
 | Name | `ollama-local` |
 | Format | **Ollama (local, no key needed)** |
-| Model | `pentagi-qwen14` |
+| Model | `artex-qwen14` |
 | Base URL | `http://host.docker.internal:11434` (no `/v1`) |
 | API Key | empty |
 
@@ -366,7 +366,7 @@ This doesn't fix `planning stalled` (that's the 14B planner limit). For that, us
 
 ```bash
 # Remove the training target
-docker rm -f alvo-dvwa
+docker rm -f dvwa
 
 # Stop the ARTEX stack (from ~/ARTEX)
 docker compose down
